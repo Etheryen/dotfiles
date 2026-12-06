@@ -18,7 +18,7 @@
    '(catppuccin-theme company corfu doom-themes ef-themes eglot
 		      gruber-darker-theme gruvbox-theme htmlize
 		      kaolin-themes magit markdown-mode nano-theme
-		      nix-mode swiper vertico yasnippet
+		      nix-mode swiper tyspt-ts-mode vertico yasnippet
 		      yasnippet-snippets)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.

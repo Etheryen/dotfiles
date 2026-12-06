@@ -7,6 +7,11 @@
   pkgs,
   ...
 }:
+let
+  unstable = import <nixos-unstable> {
+    config = config.nixpkgs.config;
+  };
+in
 {
   nix.settings.experimental-features = [
     "nix-command"
@@ -16,6 +21,7 @@
   boot.loader = {
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
+    kernelPackages = unstable.linuxPackages_latest;
   };
 
   networking = {
@@ -39,24 +45,25 @@
   # Enable sound.
   # services.pulseaudio.enable = true;
   # OR
-  services.pipewire = {
-    enable = true;
-    # pulse.enable = true;
-  };
-
-  services.xserver.displayManager.lightdm.enable = false;
-  services.displayManager.enable = false;
 
   services = {
+    pipewire = {
+      enable = true;
+      # pulse.enable = true;
+    };
     xserver = {
       enable = true;
-      displayManager.startx.enable = true;
       autoRepeatDelay = 200;
       autoRepeatInterval = 1000 / 35; # Interval to repeat rate
       windowManager.i3.enable = true;
       xkb.layout = "pl";
+      displayManager.sessionCommands = ''
+        ${pkgs.xhost}/bin/xhost +SI:localuser:etheryen
+        ${pkgs.xset}/bin/xset b off
+        ${pkgs.redshift}/bin/redshift -O 3500
+      '';
     };
-    # displayManager.ly.enable = true;
+    displayManager.ly.enable = true;
 
     picom.enable = true;
 
@@ -71,28 +78,43 @@
     udev.extraRules = ''
       SUBSYSTEM=="power_supply", ATTR{online}=="0", RUN+="${pkgs.writeShellScript "on-battery" ''
         export DISPLAY=:0
-        export XAUTHORITY=/home/etheryen/.Xauthority
         /run/wrappers/bin/su etheryen -c "${pkgs.xset}/bin/xset dpms 600 600 600"
         /run/wrappers/bin/su etheryen -c "${pkgs.xset}/bin/xset s 600 600"
       ''}"
       SUBSYSTEM=="power_supply", ATTR{online}=="1", RUN+="${pkgs.writeShellScript "on-ac" ''
         export DISPLAY=:0
-        export XAUTHORITY=/home/etheryen/.Xauthority
         /run/wrappers/bin/su etheryen -c "${pkgs.xset}/bin/xset -dpms"
         /run/wrappers/bin/su etheryen -c "${pkgs.xset}/bin/xset s off"
       ''}"
     '';
+
+    emacs = {
+      enable = true;
+      install = true;
+    };
   };
 
   users.users.etheryen = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
-    packages = with pkgs; [
+    packages = with unstable; [
       tree
     ];
   };
 
-  programs.firefox.enable = true;
+  programs = {
+    firefox.enable = true;
+    # Dynamic libraries fix
+    nix-ld = {
+      enable = true;
+      libraries = with unstable; [
+        # Add any missing dynamic libraries for unpackaged programs
+        # here, NOT in environment.systemPackages
+        stdenv.cc.cc.lib
+        zlib
+      ];
+    };
+  };
 
   nixpkgs.config.allowUnfreePredicate =
     pkg:
@@ -100,7 +122,7 @@
       "obsidian"
     ];
 
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = with unstable; [
     # Basics
     git
     vim
@@ -119,17 +141,24 @@
     ripgrep
     emacs
     alacritty
+    lazygit
+
+    helix
+    vis
 
     # Misc
     brightnessctl
     feh
     flameshot
     htop
+    btop
     picom
     redshift
     stow
     xclip
+    xhost
     xss-lock
+    parallel
 
     # C
     gcc
@@ -145,17 +174,27 @@
     # Python
     (python3.withPackages (ps: with ps; [
       matplotlib
-      # numpy
-      # scipy
-      # pandas
-      # sympy
-      # ipython
+      numpy
+      scipy
+      pandas
+      scikit-learn
+      seaborn
     ]))
     uv
-    pyright
+    # basedpyright
+    ty
+    ruff
 
     # Nix
     nil
+    statix 
+
+    # Pdf
+    zathura
+
+    # Typst
+    typst
+    tinymist
 
     # Haskell
     ghc
@@ -167,6 +206,10 @@
     fastfetch
     polybar
 
+    # AI
+    opencode
+    pi-coding-agent
+
     # Passwords
     # bitwarden-desktop
 
@@ -176,7 +219,7 @@
 
   fonts = {
     fontconfig.allowBitmaps = true;
-    packages = with pkgs; [
+    packages = with unstable; [
       iosevka
       cozette
       monocraft
@@ -185,7 +228,8 @@
       terminus_font
       ultimate-oldschool-pc-font-pack
       aporetic
-      ioskeley-mono.normal
+      ioskeley-mono.standard
+      scientifica
     ];
   };
 
@@ -196,12 +240,6 @@
     dataDir = "/home/etheryen";
   };
 
-  # Dynamic libraries fix
-  programs.nix-ld.enable = true;
-  # programs.nix-ld.libraries = with pkgs; [
-  # Add any missing dynamic libraries for unpackaged programs
-  # here, NOT in environment.systemPackages
-  # ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

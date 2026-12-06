@@ -10,7 +10,8 @@ local servers = {
 	-- "omnisharp",
 	-- "powershell_es",
 	-- "prismals",
-	-- "pyright",
+	"ty",
+	-- "basedpyright",
 	-- "rust_analyzer",
 	-- "tailwindcss",
 	"taplo",
@@ -45,19 +46,19 @@ local config_tweaks = {
 		},
 	},
 	ts_ls = { settings = { implicitProjectConfiguration = { allowJs = true, checkJs = true } } },
-	pyright = {
-		settings = {
-			python = {
-				pythonPath = (function()
-					local venv_path = vim.fn.getcwd() .. "/.venv/bin/python"
-					if vim.fn.executable(venv_path) == 1 then
-						return venv_path
-					end
-					return vim.fn.exepath("python") or vim.fn.exepath("python3") or "python"
-				end)(),
-			},
-		},
-	},
+	-- pyright = {
+	-- 	settings = {
+	-- 		python = {
+	-- 			pythonPath = (function()
+	-- 				local venv_path = vim.fn.getcwd() .. "/.venv/bin/python"
+	-- 				if vim.fn.executable(venv_path) == 1 then
+	-- 					return venv_path
+	-- 				end
+	-- 				return vim.fn.exepath("python") or vim.fn.exepath("python3") or "python"
+	-- 			end)(),
+	-- 		},
+	-- 	},
+	-- },
 	-- TODO: check if this works
 	-- clangd = { cmd = { "clangd", "--query-driver=/usr/bin/clang++", "--compile-commands-dir=build" } },
 }

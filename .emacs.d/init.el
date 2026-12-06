@@ -12,7 +12,7 @@
 (use-package yasnippet
   :ensure t
   :config (use-package yasnippet-snippets :ensure t))
-
+1
 ;; Org
 ;; (use-package org
 ;;   :config
@@ -23,6 +23,13 @@
 ;;      (C . t))))
 
 (use-package markdown-mode :ensure t)
+;; (use-package typst-ts-mode :ensure t)
+;; (with-eval-after-load 'eglot
+  ;; (add-to-list 'eglot-server-programs
+               ;; '(typst-ts-mode . ("tinymist"))))
+;; (add-hook 'typst-ts-mode-hook #'eglot-ensure)
+
+;; (setq flymake-indicator-type nil)
 
 (setq use-short-answers t) ; yes-or-no to y-or-n
 
@@ -39,12 +46,14 @@
 (load-theme 'modus-vivendi-deuteranopia t)
 
 ;; (set-frame-font "Cozette-15")
-;; (set-frame-font "MxPlus IBM VGA 9x16-18")
+;; (set-frame-font "MxPlus IBM VGA 9x16-16")
 (set-frame-font "Iosevka-15")
 ;; (set-frame-font "Aporetic Sans Mono-15")
 ;; (set-frame-font "Aporetic Serif Mono-15")
 ;; (set-frame-font "Ioskeley Mono-15")
+;; (set-frame-font "Terminus-17")
 ;; (set-frame-font "DepartureMono-15")
+;; (set-frame-font "Scientifica-18")
 
 ;; Completion for M-x
 ; (ido-mode 1)
@@ -55,7 +64,8 @@
 
 ; (setq display-line-numbers-type 'relative) ; Make line numbers relative
 (column-number-mode 1) ; Line numbers in the mode bar
-(global-display-line-numbers-mode 1) ; Line numbers in the gutter
+;; (global-display-line-numbers-mode 1) ; Line numbers in the gutter
+(add-hook 'prog-mode-hook #'display-line-numbers-mode) ; Line numbers only in programming modes
 (fringe-mode 0)
 
 (setq backup-directory-alist '(("." . "~/.emacs.d/backups"))) ; Fix backup files
@@ -95,6 +105,9 @@
 ;; Python
 (with-eval-after-load 'python
   (define-key python-mode-map (kbd "C-c C-r") nil))
+
+;; Dired
+(setq dired-listing-switches "-alh")
 
 ;; Search
 (defun my-search-grep (name)
