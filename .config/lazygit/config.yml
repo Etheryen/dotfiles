@@ -1,0 +1,14 @@
+git:
+  diffRenderers:
+    - command: delta --paging=never --dark --line-numbers --hunk-header-style=omit
+gui:
+  showFileTree: false
+  showNumstatInFilesView: true
+  # showCommandLog: false
+  # showBottomLine: false
+  expandFocusedSidePanel: true
+  sidePanelWidth: 0.25
+  border: rounded
+os:
+  editPreset: nvim 
+promptToReturnFromSubprocess: false

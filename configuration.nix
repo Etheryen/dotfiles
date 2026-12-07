@@ -18,9 +18,11 @@ in
     "flakes"
   ];
 
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
+  boot = {
+    loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
     kernelPackages = unstable.linuxPackages_latest;
   };
 
@@ -142,6 +144,7 @@ in
     emacs
     alacritty
     lazygit
+    delta
 
     helix
     vis
