@@ -6,13 +6,11 @@
   lib,
   pkgs,
   ...
-}:
-let
+}: let
   unstable = import <nixos-unstable> {
     config = config.nixpkgs.config;
   };
-in
-{
+in {
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -98,7 +96,7 @@ in
 
   users.users.etheryen = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = ["wheel"];
     packages = with unstable; [
       tree
     ];
@@ -118,8 +116,7 @@ in
     };
   };
 
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
+  nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
       "obsidian"
     ];
@@ -132,6 +129,7 @@ in
     file
     zip
     unzip
+    jq
 
     # Workflow
     neovim
@@ -170,19 +168,23 @@ in
     gnumake
     clang-tools
     gdb
+    cpplint
 
     # Go
     go
 
     # Python
-    (python3.withPackages (ps: with ps; [
-      matplotlib
-      numpy
-      scipy
-      pandas
-      scikit-learn
-      seaborn
-    ]))
+    (python3.withPackages (
+      ps:
+        with ps; [
+          matplotlib
+          numpy
+          scipy
+          pandas
+          scikit-learn
+          seaborn
+        ]
+    ))
     uv
     # basedpyright
     ty
@@ -190,7 +192,8 @@ in
 
     # Nix
     nil
-    statix 
+    statix
+    alejandra
 
     # Pdf
     zathura
@@ -233,6 +236,7 @@ in
       aporetic
       ioskeley-mono.standard
       scientifica
+      fixedsys-excelsior
     ];
   };
 
@@ -242,7 +246,6 @@ in
     user = "etheryen";
     dataDir = "/home/etheryen";
   };
-
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

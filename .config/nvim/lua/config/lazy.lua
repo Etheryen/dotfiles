@@ -19,6 +19,13 @@ vim.opt.undofile = true
 vim.opt.updatetime = 250
 vim.wo.signcolumn = "yes"
 
+vim.keymap.set("n", "<leader>h", function()
+	vim.cmd("botright vsplit | terminal")
+	vim.cmd("startinsert")
+end, { desc = "Open bottom terminal" })
+
+vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
+
 -- Keymaps
 vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 

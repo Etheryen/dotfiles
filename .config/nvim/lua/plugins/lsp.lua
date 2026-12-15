@@ -15,6 +15,7 @@ local servers = {
 	-- "rust_analyzer",
 	-- "tailwindcss",
 	"taplo",
+	"tinymist",
 	-- "ts_ls",
 	"nil_ls",
 }
@@ -66,8 +67,6 @@ local config_tweaks = {
 return {
 	"neovim/nvim-lspconfig",
 	dependencies = {
-		{ "williamboman/mason.nvim", opts = {} },
-		{ "williamboman/mason-lspconfig.nvim", opts = { ensure_installed = servers } },
 		{
 			"folke/lazydev.nvim",
 			ft = "lua",
@@ -77,6 +76,10 @@ return {
 	config = function()
 		for server, config in pairs(config_tweaks) do
 			vim.lsp.config[server] = config
+		end
+
+		for _, server in pairs(servers) do
+			vim.lsp.enable(server)
 		end
 
 		vim.keymap.set("n", "<leader>ih", function()

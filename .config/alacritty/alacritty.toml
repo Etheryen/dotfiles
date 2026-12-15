@@ -1,7 +1,7 @@
 [general]
 # import = ["~/.config/alacritty/modus-vivendi.toml"]
-# import = ["~/.config/alacritty/modus-vivendi-deuteranopia.toml"]
-import = ["~/.config/alacritty/catppuccin-mocha.toml"]
+import = ["~/.config/alacritty/modus-vivendi-deuteranopia.toml"]
+# import = ["~/.config/alacritty/catppuccin-mocha.toml"]
 # import = ["~/.config/alacritty/gruvbox-dark.toml"]
 # import = ["~/.config/alacritty/gruber-darker.toml"]
 
@@ -23,16 +23,16 @@ size = 15
 # size = 16
 # normal = { family = "Monocraft" }
 # size = 13.5
-# normal = { family = "Miracode" }
-# size = 14
 # normal = { family = "Cozette" }
 # size = 15
 # normal = { family = "Departure Mono" }
 # size = 15
-# normal = { family = "Terminus" }
-# size = 20
 # normal = { family = "CozetteVector" }
 # size = 16
+# normal = { family = "Scientifica" }
+# size = 16
+# normal = { family = "Fixedsys Excelsior 3.01" }
+# size = 18
 
 # regular = { style = "Bold" }
 bold = { style = "Regular" }

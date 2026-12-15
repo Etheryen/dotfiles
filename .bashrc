@@ -13,8 +13,8 @@ export MANPAGER="nvim +Man!"
 export PATH="$PATH:$HOME/opt/bin"
 
 alias ls="ls --color=auto"
-alias search="fd --type f --hidden --exclude .git | fzf --preview 'bat --color=always --style=numbers --line-range=:500 {}' | xargs nvim"
-alias gsearch="fd . / --type f --hidden --exclude .git | fzf --preview 'bat --color=always --style=numbers --line-range=:500 {}' | xargs nvim"
+alias search="fd --type f --hidden --exclude .git | fzf --preview 'cat {}' | xargs nvim"
+alias gsearch="fd . / --type f --hidden --exclude .git | fzf --preview 'cat {}' | xargs nvim"
 alias bills="bills '# Faktura' ~/SyncthingNixOS/ŁukaszCiwoniuk/_Important/Rozliczenia.md"
 
 alias copy="xclip -selection clipboard"
