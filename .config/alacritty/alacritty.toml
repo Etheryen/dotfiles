@@ -1,6 +1,7 @@
 [general]
 # import = ["~/.config/alacritty/modus-vivendi.toml"]
-import = ["~/.config/alacritty/modus-vivendi-deuteranopia.toml"]
+# import = ["~/.config/alacritty/modus-vivendi-deuteranopia.toml"]
+import = ["~/.config/alacritty/moonfly.toml"]
 # import = ["~/.config/alacritty/catppuccin-mocha.toml"]
 # import = ["~/.config/alacritty/gruvbox-dark.toml"]
 # import = ["~/.config/alacritty/gruber-darker.toml"]

@@ -1,23 +1,10 @@
 local servers = {
-	"bashls",
 	"clangd",
-	-- "cssls",
-	-- "emmet_ls",
-	-- "gopls",
-	-- "html",
-	-- "jdtls",
 	"lua_ls",
-	-- "omnisharp",
-	-- "powershell_es",
-	-- "prismals",
-	"ty",
-	-- "basedpyright",
-	-- "rust_analyzer",
-	-- "tailwindcss",
+	"nil_ls",
 	"taplo",
 	"tinymist",
-	-- "ts_ls",
-	"nil_ls",
+	"ty",
 }
 
 local config_tweaks = {

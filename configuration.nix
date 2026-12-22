@@ -87,11 +87,6 @@ in {
         /run/wrappers/bin/su etheryen -c "${pkgs.xset}/bin/xset s off"
       ''}"
     '';
-
-    emacs = {
-      enable = true;
-      install = true;
-    };
   };
 
   users.users.etheryen = {
@@ -121,6 +116,8 @@ in {
       "obsidian"
     ];
 
+  environment.pathsToLink = ["/include"];
+
   environment.systemPackages = with unstable; [
     # Basics
     git
@@ -139,10 +136,10 @@ in {
     fd
     fzf
     ripgrep
-    emacs
     alacritty
     lazygit
     delta
+    bat
 
     helix
     vis
@@ -170,6 +167,9 @@ in {
     gdb
     cpplint
 
+    # C libs
+    raylib
+
     # Go
     go
 
@@ -183,6 +183,7 @@ in {
           pandas
           scikit-learn
           seaborn
+          raylib
         ]
     ))
     uv
@@ -204,6 +205,9 @@ in {
 
     # Haskell
     ghc
+
+    # Lua
+    stylua
 
     # Notes
     obsidian

@@ -2,7 +2,6 @@ local parsers = {
 	"c",
 	"cpp",
 	"cmake",
-	"ninja",
 	"make",
 	"java",
 	"go",

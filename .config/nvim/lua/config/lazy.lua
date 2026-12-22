@@ -47,7 +47,7 @@ vim.keymap.set("n", "<leader>l", "<cmd>Lazy<CR>")
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = vim.api.nvim_create_augroup("highlight-on-yank", { clear = true }),
 	callback = function()
-		vim.hl.on_yank({ higroup = "Visual", timeout = 125, on_visual = false })
+		vim.hl.hl_op({ higroup = "Visual", timeout = 125, on_visual = false })
 	end,
 })
 
